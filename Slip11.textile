@@ -1,0 +1,73 @@
+SLIP 11
+Design abstract class Employee with computeSal() as abstract function. Create two
+subclasses Worker and Manager. Salary of worker should be calculated on hourly basis of
+work and Salary of Manager should be calculated on monthly basis with additional
+incentives.
+import java.io._;
+abstract class Employee()
+{
+def ComputeSal();
+}
+class Worker(a:Int) extends Employee()
+{
+var S:Int=a;
+var ans:Int=300;
+def ComputeSal()
+{
+print("Salary of Worker WeekWise:"+((S*ans)*7)+"\n");
+}
+}
+class Manager(b:Int) extends Employee()
+{
+var R:Int=b;
+var ans:Double=10000;
+def ComputeSal()
+{
+print("Salary of Manager MonthWise:"+(ans+(R*300))+"\n");
+}
+}
+object EmpSal
+{
+def main(a:Array[String]) =
+{
+val ob1=new Worker(4);
+val ob2=new Manager(12);while(true)
+{
+println("MENU"+"\n"+"1:Worker"+"\n"+"2:Manager"+"\n"+"3:Exit")
+print("Enter the Choise:");
+var n1:Int=readInt();
+n1 match{
+case 1=>ob1.ComputeSal();
+case 2=>ob2.ComputeSal();
+case 3=>System.exit(0);
+}
+}
+}
+}
+Footwear Brand
+> db.createCollection('Brands');
+> db.createCollection('Customers');
+Brands
+>db.Brands.insert({"BName":"Bata","HQ":"Switzerland","Products":["Sports Shoes","Women's Shoes","Men Shoes","School Shoes"]});
+> db.Brands.insert({"BName":"Sparx","HQ":"New Delhi","Products":["Sports Shoes","Comfort Shoes","Flip Flops"]})
+>
+db.Brands.insert({"BName":"Adidas","HQ":"Germany","Products":["Apparel","Footwear","Sports Equipments"]})
+>db.Brands.insert({"BName":"Nike","HQ":"US","Products":["Athletic Footwear","Apparel","Sports Equipments"]})
+> db.Brands.insert({"BName":"Reebok","HQ":"US","Products":["Sportswear","Footwear"]});
+Customer
+> db.Customers.insert({"CName":"Rohit","Product_Bought":"Flip Flops","Brand":"Sparx","Popularity":1})
+> db.Customers.insert({"CName":"Pijush","Product_Bought":"Flip Flops","Brand":"Sparx","Popularity":0})
+> db.Customers.insert({"CName":"Yogesh","Product_Bought":"Flip Flops","Brand":"Sparx","Popularity":2})
+> db.Customers.insert({"CName":"Rasika","Product_Bought":"Apparel","Brand":"Adidas","Popularity":9})
+> db.Customers.insert({"CName":"Gaurav","Product_Bought":"Sports Equipments","Brand":"Nike","Popularity":0})
+> db.Customers.insert({"CName":"Anushka","Product_Bought":"Footwear","Brand":"Reebok","Popularity":10})
+> db.Customers.insert({"CName":"Irfan","Product_Bought":"Men Shoes","Brand":"Bata","Popularity":5})
+QUERIES
+1.
+> db.Brands.distinct("BName");
+2.
+> db.Brands.find({"BName":"Bata"},{Products:1}).pretty();
+3.
+> db.Customers.find({"Product_Bought":"Flip Flops","Brand":"Sparx"},{CName:1}).pretty();
+4.
+> db.Customers.find({},{CName:1}).sort({Popularity:-1}).limit(1);
