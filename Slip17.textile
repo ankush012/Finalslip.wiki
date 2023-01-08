@@ -1,0 +1,67 @@
+SLIP 17
+Create abstract class Shape with abstract functions volume() and display(). Extend two classes Cube and Cylinder from it. Create objects of Cube and Cylinder, Calculate volume of each and display it.
+abstract class Shape
+{
+def volume():Double;
+def display();
+}
+class Cylinder(var r:Int,var h:Int) extends Shape
+{
+def volume():Double=
+{
+return 3.14*r*r*h;
+}
+def display()
+{
+println("Volume Cylinder :"+volume());
+}
+}
+class Cube(var s:Int) extends Shape
+{
+def volume():Double=
+{
+return s*s*s;
+}
+def display()
+{
+println("Volume of cube:"+volume());
+}
+}
+object Slip10
+{
+def main(args:Array[String])=
+{
+val cyl=new Cylinder(1,1);
+cyl.display();
+val cub=new Cube(3);
+cub.display();
+}
+}
+Mobile
+> db.createCollection('Mobile')
+> db.createCollection('Customer')
+Mobile
+> db.Mobile.insert({"Brand":"iPhone 7 Plus",RAM:"3GB",ROM:"32GB",Rating:10})
+> db.Mobile.insert({"Brand":"Oppo K3",RAM:"3GB",ROM:"32GB",Rating:10})
+> db.Mobile.insert({"Brand":"OnePlus 5",RAM:"12GB",ROM:"64GB",Rating:9})
+> db.Mobile.insert({"Brand":"Samsung J6",RAM:"6GB",ROM:"64GB",Rating:7})
+> db.Mobile.insert({"Brand":"Nokia",RAM:"2GB",ROM:"16GB",Rating:5})
+Customer
+> db.Customer.insert({"Name":"Pratiksha","Phone":"iPhone 7 Plus"})
+> db.Customer.insert({"Name":"Anushka","Phone":"iPhone 7 Plus"})
+> db.Customer.insert({"Name":"Rasika","Phone":"iPhone 7 Plus"})
+> db.Customer.insert({"Name":"Pushpa","Phone":"Samsung J6"})
+> db.Customer.insert({"Name":"Sayali","Phone":"Samsung J6"})
+> db.Customer.insert({"Name":"Pijush","Phone":"Nokia"})
+> db.Customer.insert({"Name":"Rohit","Phone":"OnePlus 5"})
+> db.Customer.insert({"Name":"Yogesh","Phone":"Oppo K3"})
+QUERIES
+1.
+> db.Mobile.find({RAM:"3GB",ROM:"32GB"},{Brand:1}).pretty()
+2.
+> db.Customer.find({Phone:"Samsung J6"},{Name:1}).pretty()
+3.
+> db.Mobile.distinct("Brand")
+> db.Mobile.find({Rating:10},{Brand:1})
+4.
+> db.Customer.find({Phone:"iPhone 7 Plus"},{Name:1}).sort({Name:1})
