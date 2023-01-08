@@ -1,0 +1,114 @@
+SLIP 4
+Create abstract class Order (id, description). Derive two classes PurchaseOrder&amp;
+SalesOrder with members Vendor and Customer. Create object of each PurchaseOrder and
+SalesOrder. Display the details of each account.
+abstract class Order()
+{
+var orderid:Int=0;
+var odescription:String=" ";
+}
+class PurchaseOrder( var oid:Int,val descrip:String,var sid:Int,var sname:String,var
+pno:Long)extends Order()
+{
+orderid=oid;
+odescription=descrip;
+def display()
+{
+println("Order Id:"+orderid);
+println("Description:"+odescription);
+println("Supplier Id:"+sid);
+println("Supplier Name:"+sname);
+println("Phone Number:"+pno); }
+}
+class SalesOrder(var oid:Int,val descrip:String,var cid:Int,var cname:String,var
+pno:Long)extends Order()
+{
+orderid=oid; odescription=descrip;
+def display()
+{
+println("Order Id:"+orderid);
+println("Description:"+odescription);
+println("Customer Id:"+cid);
+println("Customer Name:"+cname);
+println("Phone Number:"+pno); }
+}object Slip3
+{
+def main(args:Array[String])
+{
+var c1=new SalesOrder(1,"Two Laptops",200,"XYZ",233221);
+var s1=new PurchaseOrder(2,"Three Computers",101,"ABC",211231);
+println("Purchase Order");
+println("--------------------------------------------");
+c1.display();
+println("Sales Orders");
+println("--------------------------------------------");
+s1.display();
+}
+}
+Furniture Showroom
+NODES
+Furniture
+create(f:Furniture{Name:"Sofa Set", color:"white"}) return f;
+create(f:Furniture{Name:"Tea Table", color:"Black"}) return f;
+create(f:Furniture{Name:"Cupboards", color:"Brown"}) return f;
+create(f:Furniture{Name:"beds", color:"white"}) return f;
+create(f:Furniture{Name:"Dining Table", color:"Black"}) return f;
+FTypes
+create(f:FTypes {Type:”Fast Moving”) return f;
+create(f:FTypes {Type:"Heavy"}) return f;
+create(f:FTypes {Type:"Fragile"}) return f;
+create(f:FTypes {Type:"Light Weight"}) return f;
+Staff
+create(s:Staff{Name:"Satish"}) return s;
+create(s:Staff{Name:"Suraj"}) return s;
+create(s:Staff{Name:"Omkar"}) return s;
+create(s:Staff{Name:"Pratik"}) return s;
+Customer
+create(c:Customer{Name:"Priyanshu"}) return c;
+create(c:Customer{Name:"Sahil"}) return c;
+create(c:Customer{Name:"Anita"}) return c;
+create(c:Customer{Name:"Riya"}) return c;
+RELATIONSHIPS
+Handled
+match(s:Staff),(f:Furniture) where s.Name="Satish" and
+f.Name="Sofa Set" create (s)-[:Handled]->(f) return s,f;
+match(s:Staff),(f:Furniture) where s.Name="Suraj" and
+f.Name="Tea Table" create (s)-[:Handled]->(f) return s,f;
+match(s:Staff),(f:Furniture) where s.Name="Omkar" and
+f.Name="Cupboards" create (s)-[:Handled]->(f) return s,f;
+match(s:Staff),(f:Furniture) where s.Name="Pratik" and
+f.Name="beds" create (s)-[:Handled]->(f) return s,f;
+Enquired_about
+match(c:Customer),(f:Furniture) where c.Name="Sahil" and
+f.Name="Sofa Set" create (c)-[:Enquired_about]->(f) return c,f;
+match(c:Customer),(f:Furniture) where c.Name="Priyanshu" and
+f.Name="Dining Table" create (c)-[:Enquired_about]->(f) return c,f;
+match(c:Customer),(f:Furniture) where c.Name="Anita" and
+f.Name="beds" create (c)-[:Enquired_about]->(f) return c,f;
+Purchased
+match(c:Customer),(f:Furniture) where c.Name="Sahil" and
+f.Name="Sofa Set" create (c)-[:Purchased]->(f) return c,f;
+match(c:Customer),(f:Furniture) where c.Name="Riya" and
+f.Name="Tea Table" create (c)-[:Purchased]->(f) return c,f;
+match(c:Customer),(f:Furniture) where c.Name="Priyanshu" and
+f.Name="Dining Table" create (c)-[: Purchased]->(f) return c,f;
+Have_Type
+match(f:Furniture),(ft:FTypes) where f.Name="beds" and
+ft.Type="Heavy" create (f)-[: Have_Type]->(ft) return f,ft;
+match(f:Furniture),(ft:FTypes) where f.Name="Tea Table" and
+ft.Type="Fragile" create (f)-[: Have_Type]->(ft) return f,ft;
+match(f:Furniture),(ft:FTypes) where f.Name="Dining Table" and
+ft.Type="Light Weight" create (f)-[: Have_Type]->(ft) return f,ft;
+match(f:Furniture),(ft:FTypes) where f.Name="Dining Table" and
+ft.Type="Fast Moving" create (f)-[: Have_Type]->(ft) return f,ft;
+match(f:Furniture),(ft:FTypes) where f.Name="Cupboards" and
+ft.Type="Fast Moving" create (f)-[: Have_Type]->(ft) return f,ft;
+QUERIES
+3.a
+MATCH (f:Furniture) return f.Name as Furniture
+3.b
+match(f:Furniture),(s:Staff) where s.Name="Satish" and (s)-[:Handled]->(f) return f.Name;
+3.c
+match (c:Customer) WHERE (c)-[:Enquired_about]->(:Furniture) AND NOT (c)-[:Purchased]->(:Furniture)return c.Name
+3.d
+match (f:Furniture) WHERE (f)-[:Have_Type]->(:FTypes {Type:"Fast Moving"}) return f.Name
