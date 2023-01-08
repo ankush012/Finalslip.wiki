@@ -1,0 +1,124 @@
+SLIP 3
+A.Write a program to read an integer from user and convert it to binary and octal using user defined functions.
+object oct
+{
+def binaryCon(n : Int) =
+{
+var i=0
+var num=n
+var A=new Array[Int](10)
+while(num>0)
+{
+A(i)=num%2
+i=i+1
+num=num/2
+}
+println("\nbinary equivalent " )
+for(j<-i-1 to 0 by -1)
+print(A(j))
+}
+def octalCon(n:Int)=
+{
+var i=0
+var num=n
+var A=new Array[Int](10)
+while(num>0)
+{
+A(i)=num%8
+i=i+1
+num=num/8
+}
+println("\n Octal equivalent " )
+for(j<-i-1 to 0 by -1)
+print(A(j))
+}
+def main(args: Array[String]) =
+{
+println("enter nO.")
+var n=scala.io.StdIn.readInt()
+println("%d".format(n))
+octalCon(n)
+binaryCon(n)
+}//main
+}//object
+B. Write a program to calculate average of all prime numbers between n1 and n2.
+object prime
+{
+def main(args: Array[String]) =
+{
+var primesum=0
+var avg=0.0
+var count=0
+println("enter first number")
+var n1 = scala.io.StdIn.readInt()
+println("enter second number")
+var n2 = scala.io.StdIn.readInt()
+for(i <- n1 to n2)
+{
+var sum=0
+for(j<-2 to i)
+if(i%j==0)
+sum=sum+j
+if(sum==i)
+{
+primesum=primesum+i
+count=count+1
+println("No. is prime no."+i)
+}
+}
+avg = (primesum/count)
+println("average is "+avg)
+println("sum of prime numbers are "+primesum)
+}
+}
+Import Export
+NODES
+COUNTRY
+create (c:Country{Name:"India"}) return c;
+create (c:Country{Name:"USA"}) return c;
+create (c:Country{Name:"Israil"}) return c;
+create (c:Country{Name:"Arab"}) return c;
+create (c:Country{Name:"Europe"}) return c;
+STATES
+create (s:States{Name:"Maharashtra"}) return s;
+create (s:States{Name:"Punjab"}) return s;
+create (s:States{Name:"California"}) return s;
+create (s:States{Name:"Liverpool"}) return s;
+PRODUCT
+create (p:Product{Name:"Wheat",production:75}) return p;
+create (p:Product{Name:"Oil",production:90}) return p;
+create (p:Product{Name:"Sugar",production:50}) return p;
+create (p:Product{Name:"GroundNuts",production:50}) return p;
+create (p:Product{Name:"Cotton",production:50}) return p;
+RELATIONSHIPS
+Has_States and Produces
+match (c:Country),(s:States),(p:Product) where c.Name="India" and s.Name="Maharashtra" and
+p.Name="Wheat" create (c)-[:has_States]->(s)-[:Produces {Production:80}]->(p) return c,s,p;
+match (c:Country),(s:States),(p:Product) where c.Name="USA" and s.Name="California" and
+p.Name="Oil" create (c)-[:has_States]->(s)-[:Produces {Production:57}]->(p) return c,s,p;
+match (c:Country),(s:States),(p:Product) where c.Name="India" and s.Name="Maharashtra" and
+p.Name="Oil" create (c)-[:has_States]->(s)-[:Produces {Production:60}]->(p) return c,s,p;
+match (c:Country),(s:States),(p:Product) where c.Name="India" and s.Name="Maharashtra" and
+p.Name="GroundNuts" create (c)-[:has_States]->(s)-[:Produces {Production:45}]->(p) return c,s,p;
+match (c:Country),(s:States),(p:Product) where c.Name="India" and s.Name="Punjab" and
+p.Name="Sugar" create (c)-[:has_States]->(s)-[:Produces {Production:50}]->(p) return c,s,p;
+match (c:Country),(s:States),(p:Product) where c.Name="India" and s.Name="Liverpool" and
+p.Name="Sugar" create (c)-[:has_States]->(s)-[:Produces {Production:78}]->(p) return c,s,p;
+match (c:Country),(s:States),(p:Product) where c.Name="USA" and s.Name="California" and
+p.Name="Sugar" create (c)-[:has_States]->(s)-[:Produces {Production:90}]->(p) return c,s,p;
+Imports
+match(c:Country),(p:Product) where c.Name="USA" and
+p.Name="Oil" create (c)-[:Imports]->(p) return c,p
+match(c:Country),(p:Product) where c.Name="India" and
+p.Name="Wheat" create (c)-[:Imports]->(p) return c,p
+match(c:Country),(p:Product) where c.Name="Europe" and
+p.Name="Sugar" create (c)-[:Imports]->(p) return c,p
+QUERIES
+3.a
+match(c:Country)-[r1:has_States]->(s:States),(s:States)-[r2:Produces]->(p:Product {Name:"Oil"}) return DISTINCT c.Name
+3.b
+match(s:States {Name:"Maharashtra"})-[r:Produces]->(pr:Product) return pr.Name
+3.c
+match(c:Country)-[r1:has_States]->(s:States),(s:States)-[r2:Produces]->(p:Product {Name:"Sugar"})WHERE r2.Production> 70return DISTINCT c.Name
+3.d
+match (c:Country) WHERE NOT (c)-[:Imports]->(:Product) return c.Name
