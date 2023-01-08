@@ -1,0 +1,44 @@
+SLIP 14
+Write a program to create two sets of strings and find common strings between them. Merge sets after removing common strings. Display resultant set.
+object Main
+{
+def main(args: Array[String]): Unit =
+{
+// Create the first set of strings
+val set1 = Set("apple", "banana", "orange")
+// Create the second set of strings
+val set2 = Set("grape", "apple", "mango")
+// Merge the two sets
+val mergedSet = set1 ++ set2
+// Remove the common elements between the two sets
+val resultSet = mergedSet -- set1.intersect(set2)
+// Print the result set
+println(resultSet)
+}
+}
+WorldCup
+> db.createCollection('WorldCups')
+> db.createCollection('Players')
+WorldCups
+> db.WorldCups.insert({"WorldCup":"FIFA World Cup","Year":2015,"Events":["Men's Football","Women's Football"]})
+> db.WorldCups.insert({"WorldCup":"Swimming World Cup","Year":2013,"Events":["100m freestyle","200m Freestyle"]})
+> db.WorldCups.insert({"WorldCup":"Cricket World Cup","Year":2019,"Events":["One-Day Cricket","T-20 Cricket"]})
+> db.WorldCups.insert({"WorldCup":"Shooting World Cup","Year":2018,"Events":["Rapid Pistol","Shotgun"]})
+> db.WorldCups.insert({"WorldCup":"Cycling World Cup","Year":2018,"Events":["Rock Cycling","BMX"]})
+Players
+> db.Players.insert({Name:"Sachin",Age:26,WorldCup:"Cricket World Cup",Year:2019})
+> db.Players.insert({Name:"Rasika",Age:23,WorldCup:"Shooting World Cup",Year:2013})
+> db.Players.insert({Name:"Vaishnavi",Age:24,WorldCup:"Cycling World Cup",Year:2015})
+> db.Players.insert({Name:"Vivek",Age:21,WorldCup:"Cricket World Cup",Year:2019})
+> db.Players.insert({Name:"Rameshwar",Age:28,WorldCup:"Football World Cup",Year:2015})
+> db.Players.insert({Name:"Bittu",Age:26,WorldCup:"Football World Cup",Year:2018})
+> db.Players.insert({Name:"Gayatri",Age:20,WorldCup:"Cricket World Cup",Year:2018})
+QUERIES
+1.
+> db.WorldCups.find({Year:2018}).pretty()
+2.
+> db.Players.find({Age:{$gt:23}},{Name:1}).pretty()
+3.
+> db.WorldCups.find({WorldCup:"FIFA World Cup",Year:2015},{Events:1}).pretty()
+4.
+> db.Players.find({WorldCup:"Cricket World Cup",Year:2019},{Name:1}).pretty()
