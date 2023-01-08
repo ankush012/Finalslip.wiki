@@ -1,0 +1,114 @@
+SLIP 16
+Write a program to sort a matrix using insertion sort and check if the resultant matrix is upper triangular or not.
+object InsertionSort
+{
+def main(args: Array[String])
+{
+val array = Array.ofDim[Int](2,2)
+array(0)(0)=3
+array(0)(1)=2
+array(1)(0)=1
+array(1)(1)=0
+println("Unsorted matrix ")
+for(i <- 0 until 2)
+{
+for(j <- 0 until 2)
+{
+print(array(i)(j)+"\t")
+}
+println()
+}
+println("Asceding sorted matrix ")
+var temp=0
+var a:Int=0
+var b:Int=0
+for (a <- 0 until 2)
+{
+for (b <- 0 until 2)
+{
+if(a==0 && b==0){}
+else
+{
+temp = array(a)(b)
+}
+var k = a
+var l = b
+while (k >= 0 && l>=0 && temp < array(a)(b))
+{
+array(a + 1)(b + 1) = array(a)(b)
+k = k-1;l = l-1;
+}
+array(a)(b) = temp
+print(array(a)(b)+"\t")
+}
+println()
+}
+var isUpper = 1;
+for(row<-0 to a-1)
+{
+for(col<-0 to b-1)
+{
+if(col<row && array(row)(col)!=0)
+{
+isUpper = 0;
+}
+}
+}
+if(isUpper==1)
+{
+println("\nThis is a Upper triangular matrix")
+for(row<-0 to a-1)
+{
+for(col<-0 to b-1)
+{
+if(array(row)(col)!= 0)
+{
+print(array(row)(col)+"\t");
+}
+else
+{
+print("\t");
+}
+}
+print("\n\n");
+}
+}
+else
+{
+print("\nThis is Not a Upper triangular matrix.");
+}
+}
+}
+Furniture Showroom
+test> use furniture
+furniture> db.createCollection("section")
+furniture> db.section.insert({"sectionname":"sofa","itemname":"brown sofa","price":15000,"sectionhandleby":"rahul","rating":"4"})
+furniture> db.section.insert({"sectionname":"sofa","itemname":"recliner chair","price":30000,"sectionhandleby":"rahul","rating":"6"})
+furniture> db.section.insert({"sectionname":"sofa","itemname":"armchair","price":5000,"sectionhandleby":"rahul","rating":"2"})
+furniture> db.section.insert({"sectionname":"sofa","itemname":"rocking chair","price":1500,"sectionhandleby":"rahul","rating":"3"})
+furniture> db.section.insert({"sectionname":"table","itemname":"writing desk","price":2000,"sectionhandleby":"rohit","rating":"5"})
+furniture> db.section.insert({"sectionname":"table","itemname":"dining table","price":16000,"sectionhandleby":"rohit","rating":"7"})
+furniture> db.section.insert({"sectionname":"table","itemname":"dressing table","price":6000,"sectionhandleby":"rohit","rating":"2"})
+furniture> db.section.insert({"sectionname":"cupboard","itemname":"standing cupboards","price":16000,"sectionhandleby":"akshay","rating":"1"})
+furniture> db.section.insert({"sectionname":"cupboard","itemname":"slidingdoor cupboards","price":18000,"sectionhandleby":"akshay","rating":"4"})
+furniture> db.section.insert({"sectionname":"cupboard","itemname":"kitchen cupboards","price":8000,"sectionhandleby":"akshay","rating":"6"})
+furniture> db.createCollection("customer")
+furniture> db.customer.insert({"name":{"fname":"vaibhav","lname":"aher"},"bought item":"armchair"})
+furniture> db.customer.insert({"name":{"fname":"vaibhav","lname":"aher"},"bought item":"kitchen cupboard"})
+furniture> db.customer.insert({"name":{"fname":"pooja","lname":"kapadnis"},"bought item":"dinning table"})
+furniture> db.customer.insert({"name":{"fname":"kausthub","lname":"jadhav"},"bought item":"writing table"})
+furniture> db.customer.insert({"name":{"fname":"bhagyashree","lname":"sonar"},"bought item":"recliner chair"})
+furniture> db.customer.insert({"name":{"fname":"kausthub","lname":"jadhav"},"bought item":"armchair"})
+furniture> db.customer.insert({"name":{"fname":"yash","lname":"wagh"},"bought item":"slidingdoor cupboard"})
+furniture> db.customer.insert({"name":{"fname":"mayur","lname":"amrutkar"},"bought item":"kitchen cupboard"})
+furniture> db.customer.insert({"name":{"fname":"vaibhav","lname":"chavan"},"bought item":"rocking chair"})
+furniture> db.customer.insert({"name":{"fname":"anurag","lname":"aher"},"bought item":"rocking chair"})
+QURIES:
+a.
+furniture> db.section.find({"sectionname":"sofa"})
+b.
+furniture> db.section.distinct("sectionhandleby")
+c.
+furniture> db.customer.aggregate([{$group:{_id:"$name",count:{$sum:1}}},{$match:{count:{$gt:1}}}])
+d.
+furniture> db.section.find({"rating":{$gt:"3"}})
