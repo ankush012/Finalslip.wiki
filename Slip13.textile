@@ -1,0 +1,43 @@
+SLIP 13
+Write user defined functions to reverse the case of given string and call the function using MAP.
+object ReverseCase
+{
+def reverseCase(s: String): String =
+{
+s.map {
+case c if c.isUpper => c.toLower
+case c if c.isLower => c.toUpper
+case c => c
+}
+}
+def main(args: Array[String]): Unit =
+{
+val strings = List("Hello", "world", "scala", "is", "fun")
+val reversed = strings.map(reverseCase)
+println(reversed) // Output: List(hELLO, WORLD, SCALA, IS, FUN)
+}
+}
+Product
+> db.createCollection('Product');
+> db.createCollection('Order');
+Product
+> db.Product.insert({"PId":"P101","PName":"Cycle","Price":5000})
+> db.Product.insert({"PId":"P102","PName":"Shoes","Price":1200})
+> db.Product.insert({"PId":"P103","PName":"Table","Price":3000})
+> db.Product.insert({"PId":"P104","PName":"Speakers","Price":2500})
+> db.Product.insert({"PId":"P105","PName":"NVIDIA Graphic Card","Price":15999})
+Order
+> db.Order.insert({"OrderNo":"O101","Customer":"Pijush","Product":{"Name":"NVIDIA Graphic Card","Price":15999},"Date":2021-12-3,"Status":"In Process","Bill":16000})
+> db.Order.insert({"OrderNo":"O102","Customer":"Yogesh","Product":{"Name":"Shoes","Price":1200},"Date":2017-4-2,"Status":"Processed","Bill":1250,"Invoice":{"InvoiceNo":"N1234","Bill":1250,"Date":2017-4-2}})
+> db.Order.insert({"OrderNo":"O103","Customer":"Rohit","Product":{"Name":"Cycle","Price":5000},"Date":2009-12-7,"Status":"In Process","Bill":6000})
+> db.Order.insert({"OrderNo":"O104","Customer":"Vivek","Product":{"Name":"Speakers","Price":2500},"Date":2016-11-1,"Status":"Processed","Bill":3000,"Invoice":{"InvoiceNo":"N1235","Bill":3500,"Date":2016-11-1}})
+> db.Order.insert({"OrderNo":"O103","Customer":"Sachin","Product":{"Name":"Table","Price":3000},"Date":2008-10-7,"Status":"In Process","Bill":4000})
+QUERIES
+1.
+> db.Product.find().pretty()
+2.
+> db.Order.find({Bill:{$gt:10000}}).pretty()
+3.
+> db.Order.find({Status:"In Process"}).pretty()
+4.
+> db.Order.find({Customer:"Vivek",Status:"Processed"},{OrderNo:1,Product:1,Date:1,Bill:1,Invoice:1}).pretty();
