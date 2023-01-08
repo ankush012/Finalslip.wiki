@@ -1,0 +1,52 @@
+SLIP 12
+Write a program to create a list of 1 to 100 numbers. Create second list from first list selecting numbers which are perfect square. Display it.
+object Main
+{
+def main(args: Array[String]): Unit =
+{
+// Create list of 1 to 100 numbers
+val numList = (1 to 100).toList
+println("List of numbers: " + numList)
+// Calculate perfect square numbers from first list
+val squareList = numList.filter(num => {
+var i = 1
+var result = false
+while (i * i <= num)
+{
+if (i * i == num) result = true
+i += 1
+}
+result
+})
+println("List of perfect square numbers: " + squareList)
+}
+}
+University
+> db.createCollection('Colleges');
+> db.createCollection(' Professors');
+Colleges
+> db.Colleges.insert({"Name":"Bytco College","Courses":["Arts","Science","Commedb.Colleges.insert({"Name":"Bytco College","Courses":["Arts","Science","Commerce"],"Professors":["Prof.Indrayani","Prof.Ashwini"]})
+> db.Colleges.insert({"Name":"RYK College","Courses":["Arts","Science","Commerce","Engineering","Management"],"Professors":["Prof.Sneha","Prof.Deepali","Prof.Rutuja","Prof.Nivida","Prof.Priyanka"]})
+> db.Colleges.insert({"Name":"BYK College","Courses":["Engineering","Management"],"Professors":["Prof.Shubham","Prof.Suraj"]})
+> db.Colleges.insert({"Name":"K.K Wagh College","Courses":["Engineering"],"Professors":["Prof.Pooja","Prof.Sayali"]})
+Professors
+> db.Professors.insert({"PName":"Prof.Indrayani","Age":26,"College":"Bytco College"})
+> db.Professors.insert({"PName":"Prof.Ashwini","Age":24,"College":"Bytco College"})
+> db.Professors.insert({"PName":"Prof.Sneha","Age":40,"College":"RYK College"})
+> db.Professors.insert({"PName":"Prof.Deepali","Age":41,"College":"RYK College"})
+> db.Professors.insert({"PName":"Prof.Rutuja","Age":35,"College":"RYK College"})
+> db.Professors.insert({"PName":"Prof.Nivida","Age":45,"College":"RYK College"})
+> db.Professors.insert({"PName":"Prof.Priyanka","Age":27,"College":"RYK College"})
+> db.Professors.insert({"PName":"Prof.Suraj","Age":48,"College":"BYK College"})
+> db.Professors.insert({"PName":"Prof.Shubham","Age":70,"College":"BYK College"})
+> db.Professors.insert({"PName":"Prof.Sayali","Age":24,"College":"K.K Wagh College"})
+> db.Professors.insert({"PName":"Prof.Pooja","Age":22,"College":"K.K Wagh College"})
+QUERIES
+1.
+> db.Colleges.find({"Courses":"Arts"},{Name:1}).pretty();
+2.
+> db.Professors.find({Age:{$gt:40}},{"PName":1}).pretty();
+3.
+> db.Colleges.find({"Professors":{$size:5}},{Name:1}).pretty();
+4.
+> db.Colleges.find({$where:"this.Courses.length>2"},{Name:1}).pretty();
