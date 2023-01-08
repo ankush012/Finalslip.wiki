@@ -1,0 +1,39 @@
+SLIP 18
+Create array of strings and read a new string from user, Display all the srings from the array that contain the new string.
+object printarray {
+def main(args:Array[String])=
+{
+val arr = new Array[String](3)
+println("Enter the values of array is ")
+for (i <- 0 to 2)
+{
+arr(i) = scala.io.StdIn.readLine()
+}
+println("The values of array is ")
+for (i <- 0 to 2)
+{
+println(arr(i))
+}
+}
+}
+Tourism Industry
+> db.createCollection("TourismIndustry")
+> db.createCollection("Tour")
+TourismIndustry
+> db.TourismIndustry.insert({Name:"Veena World",Rating:10,Package:[{Name:"Shillong",Cost:10000},{Name:"Gujarat",Cost:7000},{Name:"Karnataka",Cost:6000}]})
+> db.TourismIndustry.insert({Name:"World Caravan",Rating:8,Package:[{Name:"Shillong",Cost:9000},{Name:"Puducherry",Cost:8000},{Name:"Kerala",Cost:10000}]})
+> db.TourismIndustry.insert({Name:"Kesari",Rating:9,Package:[{Name:"Manali",Cost:7000},{Name:"Shimla",Cost:9000},{Name:"Kerala",Cost:11000}]})
+Tour
+> db.Tour.insert({Source:"Kerala",Destination:"Shillong",TourismIndustry:"Veena World",Expenses:20000,Year:2018,Customer:[{CName:"John"},{CName:"Abhijeet"},{CName:"Manisha"},{CName:"Mansi"}]})
+> db.Tour.insert({Source:"Manali",Destination:"Shillong",TourismIndustry:"Veena World",Expenses:30000,Year:2016,Customer:[{CName:"John"},{CName:"Rasika"},{CName:"Pratiksha"},{CName:"Gauri"}]})
+> db.Tour.insert({Source:"Shimla",Destination:"Karnataka",TourismIndustry:"World Caravan",Expenses:15000,Year:2012,Customer:[{CName:"John"},{CName:"Deepali"},{CName:"Priyanka"},{CName:"Sukanya"}]})
+> db.Tour.insert({Source:"Kerala",Destination:"Dehradun",TourismIndustry:"Kesari",Expenses:17000,Year:2020,Customer:[{CName:"Pijush"},{CName:"Yogesh"},{CName:"Rohit"}]})
+QUERIES
+1.
+> db.TourismIndustry.find({Name:"Kesari"},{Package:1}).pretty()
+2.
+> db.TourismIndustry.find({Rating:10},{Name:1}).pretty()
+3.
+> db.Tour.find({"Customer.CName":"John"},{Expenses:1}).sort({Year:1}).limit(3).pretty()
+4.
+> db.Tour.find({"Destination":"Shillong"},{"Customer.CName":1}).pretty()
